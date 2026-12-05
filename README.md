@@ -1,47 +1,36 @@
-# PaperTrail — Verified Research Paper Methodology & Limitation Comparator
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-PaperTrail is a full-stack AI research auditing platform that analyzes multiple PDF research papers, compares their methodologies, datasets, metrics, and limitations, detects cross-paper research gaps, and **independently verifies every author-stated limitation quote against the source PDF**.
+## Getting Started
 
-## Key Features
-
-- **Evidence Verification (RapidFuzz + PyMuPDF):** Every explicit limitation extracted by AI must include an exact verbatim quote and page number, which is independently verified against the extracted PDF pages (`verified_exact`, `verified_fuzzy`, or `unverified`).
-- **Strict Fact vs. Inference Separation:** Author-stated limitations are strictly separated from AI-inferred methodological weaknesses.
-- **Multi-Paper Comparison & Heatmaps:** Pandas-backed comparison matrix and Matplotlib limitation-coverage heatmaps.
-- **Cross-Paper Research Gap Detection:** Synthesizes verified limitations and inferred weaknesses across 2+ papers using OpenAI Structured Outputs (validated by Pydantic).
-- **Evaluation & Export:** Pipeline verification metrics, Recharts visualizations, and downloadable Markdown, CSV, and JSON reports.
-
-## Local Setup
-
-### 1. Backend (Flask + Python 3.12)
+First, run the development server:
 
 ```bash
-cd backend
-python -m venv .venv
-# Windows:
-.\.venv\Scripts\activate
-# macOS/Linux:
-# source .venv/bin/activate
-
-pip install -r requirements.txt
-cp .env.example .env
-# Add your OPENAI_API_KEY to backend/.env (or configure it in the UI Settings page)
-python app.py
-```
-
-The backend runs at `http://localhost:5000`.
-
-### 2. Frontend (Next.js + TypeScript + Tailwind CSS)
-
-```bash
-cd frontend
-npm install
-cp .env.example .env.local
 npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-The frontend runs at `http://localhost:3000`.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Deployment
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-- **Backend (Render):** Uses `backend/render.yaml` / `backend/Procfile` with `gunicorn app:app`. Set `OPENAI_API_KEY` and `CORS_ORIGINS` in Render environment variables.
-- **Frontend (Vercel):** Deploy `frontend/` and set `NEXT_PUBLIC_API_URL` to your Render backend URL.
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
